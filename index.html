@@ -183,6 +183,11 @@ footer b{font-size:28px;color:#fff;font-weight:900}
 .hero2 .kpis strong{font-size:clamp(32px,3.8vw,50px);line-height:1;letter-spacing:-.03em;color:#e8ff9c}
 .hero2 .kpis > div > span{font-size:15px;display:block;margin-top:8px}
 .hero2 #cnt{font-size:inherit;color:inherit;display:inline;margin:0}
+html,body{overflow-x:hidden;max-width:100%}
+.band,.hero2,nav{overflow-x:clip}
+.cf{overflow:hidden}
+.cmp-wrap{grid-template-columns:minmax(0,1fr)!important;justify-items:center}
+.cmp-wrap .cmp{width:min(100%,620px)}
 </style>
 </head>
 <body>
@@ -239,14 +244,6 @@ footer b{font-size:28px;color:#fff;font-weight:900}
       <img class="before" src="a/b2d.jpg" alt="리뉴얼 전 2D 브루코">
       <div class="bar"></div><div class="knob">↔</div>
       <span class="lab" style="left:16px">2D</span><span class="lab" style="right:16px">3D</span>
-    </div>
-    <div>
-      <div class="points">
-        <div><h3>지킨 것</h3><p>브로콜리 머리, 블루와 옐로 오드아이, 무심한 눈매</p></div>
-        <div><h3>더한 것</h3><p>부드러운 털 질감과 입체감</p></div>
-        <div><h3>바꾼 것</h3><p>작은 모바일 화면에서도 눈에 잘 띄는 선명한 초록색</p></div>
-      </div>
-      <input type="range" id="cmpr" min="0" max="100" value="50" aria-label="비교 위치">
     </div>
   </div>
   <div class="turn">
@@ -357,14 +354,13 @@ const allf=eps.flatMap(e=>e[3]);
 const half=[allf.slice(0,14),allf.slice(13)];
 ['r1','r2'].forEach((id,k)=>{const h=half[k].map(f=>`<img src="a/sb_${f}.jpg" alt="">`).join('');document.getElementById(id).innerHTML=h+h});
 
-const cmp=document.getElementById('cmp'),cr=document.getElementById('cmpr');
-const setX=v=>{v=Math.max(0,Math.min(100,v));cmp.style.setProperty('--x',v+'%');cr.value=v};
+const cmp=document.getElementById('cmp');
+const setX=v=>{v=Math.max(0,Math.min(100,v));cmp.style.setProperty('--x',v+'%')};
 let drag=false;
 const mv=e=>{if(!drag)return;const r=cmp.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)};
 cmp.addEventListener('pointerdown',e=>{drag=true;cmp.setPointerCapture(e.pointerId);mv(e)});
 cmp.addEventListener('pointermove',mv);
 cmp.addEventListener('pointerup',()=>{drag=false});
-cr.addEventListener('input',()=>setX(+cr.value));
 const names=['정면','3/4','측면','후면'],ti=document.getElementById('turnimg'),tr=document.getElementById('turnr'),vb=[...document.querySelectorAll('#views button')];
 const pre=[0,1,2,3].map(i=>{const im=new Image();im.src=`a/t${i}.png`;return im});
 const setV=i=>{ti.src=`a/t${i}.png`;ti.alt='브루코 '+names[i];tr.value=i;vb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
