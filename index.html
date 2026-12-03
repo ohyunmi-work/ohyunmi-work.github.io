@@ -331,7 +331,7 @@ document.getElementById('yt').insertAdjacentHTML('beforeend',cm.map(([t,l,c])=>`
 const eps=[['기내 안내방송 콘셉트 영상','비행기 기내 안내방송 형식으로 농약을 섞는 순서를 단계별로 알기 쉽게 안내했습니다.','lzcymvsm-CQ',['plane_1_01','plane_1_02','plane_1_03','plane_1_05','plane_1_07','plane_1_08','plane_1_10','plane_2_05','plane_2_06']],['시네마틱 영상 제작','레이싱 영화 같은 시네마틱 연출로 농산물이 안전성 검사를 통과하는 과정을 그렸습니다.','fvrt-XVK6TI',['f1_1_01','f1_1_02','f1_1_03','f1_1_04','f1_1_06','f1_1_07','f1_1_10','f1_1_11','f1_1_21']],['강의형 교육 영상','강의 형식으로 살균제와 살충제의 종류와 방제 적기를 설명했습니다.','CCxuh3yIbGg',['pest_1_01','pest_1_06','pest_1_08','pest_1_10','pest_1_13','pest_2_02','pest_2_05','pest_2_07','pest_2_11']]];
 document.getElementById('eps').innerHTML=eps.map(([t,d,id,fr])=>`<div class="ep"><div class="ep-h"><div><h3>${t}</h3><p>${d}</p></div><a class="btn" href="https://www.youtube.com/shorts/${id}">▶ 완성 영상 보기</a></div><div class="strip">${fr.map(f=>`<img src="a/sb_${f}.jpg" alt="" loading="lazy">`).join('')}</div></div>`).join('');
 
-const shortsImgs=shorts.map(x=>`a/${x[0]}.jpg`);
+const shortsImgs=[...shorts.slice(3),...shorts.slice(0,3)].map(x=>`a/${x[0]}.jpg`);
 const scr=document.getElementById('screen');
 scr.innerHTML=shortsImgs.map((f,i)=>`<img src="${f}" alt="" style="transform:translateY(${i?100:0}%)">`).join('');
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -342,7 +342,7 @@ if(!rm)document.querySelector('.hero2').addEventListener('pointermove',e=>{const
 const cn=document.getElementById('cnt');
 const cf=document.getElementById('cf'),cft=document.getElementById('cft');
 cf.innerHTML=shorts.map(([f,id,t])=>`<a href="https://www.youtube.com/shorts/${id}" aria-label="${t} 유튜브에서 보기"><img src="a/${f}.jpg" alt="${t}"><span class="play"></span></a>`).join('');
-const cards=[...cf.children];let ci=2;
+const cards=[...cf.children];let ci=3;
 const lay=()=>{const w=cards[0].offsetWidth;cards.forEach((c,i)=>{let d=i-ci;const n=cards.length;if(d>n/2)d-=n;if(d<-n/2)d+=n;const ad=Math.abs(d);c.classList.toggle('on',d===0);c.style.transform=`translateX(calc(-50% + ${d*w*.78}px)) translateZ(${-ad*200}px) rotateY(${-d*35}deg)`;c.style.zIndex=10-ad;c.style.opacity=ad>2?0:1;c.style.filter=ad?'brightness(.6)':'none';c.tabIndex=d===0?0:-1});cft.textContent=shorts[ci][2]};
 const go=k=>{ci=(ci+k+cards.length)%cards.length;lay()};
 cards.forEach((c,i)=>c.addEventListener('click',e=>{if(i!==ci){e.preventDefault();ci=i;lay()}}));
